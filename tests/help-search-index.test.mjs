@@ -84,3 +84,5 @@ test("Overview topic flow follows how a seller uses the app",()=>{
 });
 
 test("Revised Starter and Maker sales allowances are documented as pending release",()=>{const faq=read("faq.html"); assert.ok(faq.includes("20 completed sales per calendar month and 1 event per month")); assert.ok(faq.includes("35 completed sales per calendar month and 3 events per month")); assert.ok(faq.includes("pending the application release"));});
+
+test("Trial service email guidance is not presented as released",()=>{assert.ok(read("faq.html").includes("Welcome, reminder and expiration emails are planned but not yet enabled"));assert.ok(read("getting-started.html").includes("Your confirmation email is separate"));});
