@@ -89,4 +89,4 @@ test("Trial service email guidance is not presented as released",()=>{assert.ok(
 
 test("Initial public enrollment is US only without changing beta invitations",()=>{assert.ok(read("getting-started.html").includes("Initial public registration is available in the United States only; other listed countries are marked Coming soon. Existing beta access is unchanged."));});
 
-test("Retention policy is disclosed without claiming automatic cleanup is released",()=>{assert.ok(read("getting-started.html").includes("30 days to view/export records"));assert.ok(read("faq.html").includes("Cleanup is not yet enabled"));});
+test("Retention policy is disclosed without claiming automatic cleanup is released",()=>{assert.ok(read("getting-started.html").includes("30 days to view/export records"));assert.ok(read("faq.html").includes("Deletion requires staff approval"));});
