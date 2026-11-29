@@ -87,4 +87,4 @@ test("Revised Starter and Maker sales allowances are documented as pending relea
 
 test("Trial service email guidance is not presented as released",()=>{assert.ok(read("faq.html").includes("Welcome, reminder and expiration emails are planned but not yet enabled"));assert.ok(read("getting-started.html").includes("Your confirmation email is separate"));});
 
-test("Initial public enrollment is US only without changing beta invitations",()=>{assert.ok(read("getting-started.html").includes("Initial public registration is available in the United States only; existing beta access is unchanged."));});
+test("Initial public enrollment is US only without changing beta invitations",()=>{assert.ok(read("getting-started.html").includes("Initial public registration is available in the United States only; other listed countries are marked Coming soon. Existing beta access is unchanged."));});
