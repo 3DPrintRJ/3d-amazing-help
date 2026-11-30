@@ -34,7 +34,7 @@ test("Appearance, Practice, Plan and Search facts remain accurate",()=>{
  assert.ok(faq.includes("no annual Starter plan or automatic trial charge"));
  assert.ok(faq.includes("Registration is temporarily unavailable"));
  const onboarding=read("getting-started.html");
- for(const phrase of ["first and last name","Terms of Service and Privacy Policy","Submit Registration","a red notice explains why registration is unavailable and the button is disabled","verify your email address"])assert.ok(onboarding.includes(phrase),phrase);
+ for(const phrase of ["first and last name","End User License and Service Agreement","acknowledge the separate Privacy Policy","Submit Registration","a red notice explains why registration is unavailable and the button is disabled","verify your email address"])assert.ok(onboarding.includes(phrase),phrase);
  assert.ok(faq.includes("Full Restore replaces that Business"));
  assert.ok(search.includes("Settings &amp; features")&&search.includes("Reset Sample Practice"));
 });
@@ -89,4 +89,6 @@ test("Trial service email guidance is not presented as released",()=>{assert.ok(
 
 test("Initial public enrollment is US only without changing beta invitations",()=>{assert.ok(read("getting-started.html").includes("Initial public registration is available in the United States only; other listed countries are marked Coming soon. Existing beta access is unchanged."));});
 
-test("Retention policy is disclosed without claiming automatic cleanup is released",()=>{assert.ok(read("getting-started.html").includes("30 days to view/export records"));assert.ok(read("faq.html").includes("Deletion requires staff approval"));});
+test("Retention policy is disclosed without claiming automatic cleanup is released",()=>{assert.ok(read("getting-started.html").includes("30 days to view/export records"));assert.ok(read("faq.html").includes("Expiry-based deletion requires staff approval"));});
+
+test("Returning plan selection preserves history and requires a backup",()=>{const faq=read("faq.html"),settings=read("settings.html");assert.ok(faq.includes("Choose records for a lower-priced plan")&&faq.includes("Retire excess records without deleting history")&&faq.includes("Retain assembly components together"));assert.ok(settings.includes("reconciliation reference")&&settings.includes("retired records remain protected for historical reference"));});
