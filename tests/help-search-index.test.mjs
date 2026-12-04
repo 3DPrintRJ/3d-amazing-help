@@ -8,17 +8,19 @@ const cards=[...home.matchAll(/<a class="card(?: [^"]*)?" href="([^"]+)" data-se
 const matches=q=>cards.filter(c=>q.toLowerCase().split(/\s+/).every(w=>c.search.includes(w))).map(c=>c.href);
 test("Help search keeps current topic aliases and valid links",()=>{
  for(const c of cards) assert.ok(existsSync(new URL("../"+(c.href==="roadmap/"?"roadmap/index.html":c.href),import.meta.url)),c.href);
- for(const [term,page] of [["theme","appearance.html"],["colors","appearance.html"],["buy resell","products.html"],["reset practice","practice-workspace.html"],["sales tax","settings.html"],["free limits","faq.html"],["settings features","search.html"],["sign in","password-help.html"],["beta testing","beta-testing.html"],["screenshot","beta-testing.html"]])assert.ok(matches(term).includes(page),term);
+ for(const [term,page] of [["theme","appearance.html"],["colors","appearance.html"],["buy resell","products.html"],["reset practice","practice-workspace.html"],["sales tax","settings.html"],["starter limits","faq.html"],["maker pro pricing","faq.html"],["settings features","search.html"],["sign in","password-help.html"],["confirmation","password-help.html"],["screenshot","support.html"]])assert.ok(matches(term).includes(page),term);
 });
-test("Beta testing help is current and normal Help stays available",()=>{
- const guide=read("beta-testing.html"),faq=read("faq.html"),support=read("support.html");
- assert.ok(guide.includes("For accepted beta testers"));
- assert.ok(guide.includes("eight short tasks")&&guide.includes("dark header"));
- assert.ok(guide.includes("3 MB")&&guide.includes("Send Report to Support"));
- assert.ok(guide.includes("not a Zoho Desk ticket number")&&guide.includes("manual completion review"));
- assert.ok(faq.includes("Accepted beta testers are exempt"));
- assert.ok(support.includes('href="beta-testing.html"'));
- assert.ok(!read("getting-started.html").includes("Beta access is required"));
+test("Retired testing guide redirects and current customer Help stays available",()=>{
+ const guide=read("beta-testing.html");
+ assert.ok(guide.includes('noindex,follow')&&guide.includes('url=index.html'));
+ for(const page of ["index.html","faq.html","support.html","getting-started.html","dashboard.html","practice-workspace.html","troubleshooting.html","videos.html","whats-new.html","roadmap/index.html"]){
+  const html=read(page);
+  assert.doesNotMatch(html,/beta-testing\.html|\bBeta Tasks\b|\bbeta testers?\b|\bBeta Testing\b/i,page);
+  assert.doesNotMatch(html,/CYBERSALE|Cyber Week|Cyber Sale/i,page);
+ }
+ const support=read("support.html");
+ for(const label of ["Contact Support","security verification","Send to Support","accepted for delivery"])assert.ok(support.includes(label),label);
+ assert.ok(read("password-help.html").includes("reopening the original confirmation link"));
 });
 test("Appearance, Practice, Plan and Search facts remain accurate",()=>{
  const appearance=read("appearance.html"),practice=read("practice-workspace.html"),faq=read("faq.html"),search=read("search.html");
@@ -27,21 +29,24 @@ test("Appearance, Practice, Plan and Search facts remain accurate",()=>{
  assert.ok(practice.includes("Business Profile &amp; Practice"));
  assert.ok(practice.includes('data-app-target="/settings?section=business&amp;focus=reset-practice"'));
  assert.ok(practice.includes("real Business or Blank Practice"));
- assert.ok(faq.includes("2 Customers, 10 Catalog products and 10 completed sales total"));
+ for(const phrase of ["Starter includes 10 Catalog items, 5 saved Customers, 20 completed sales","Maker includes 25 Catalog items, 20 saved Customers, 35 completed sales","1 Event per month","2 Events per month","Pro has no limits","$2.95","$9.95","$99.50","$14.95","$149.50","21-day trial","no automatic charge"])assert.ok(faq.includes(phrase),phrase);
+ assert.doesNotMatch(faq,/\bFree plan\b|\bUnrestricted plan\b|10 completed sales total/i);
  assert.ok(faq.includes("Full Restore replaces that Business"));
  assert.ok(search.includes("Settings &amp; features")&&search.includes("Reset Sample Practice"));
 });
-test("What’s New retains current release discovery without old development history",()=>{
+test("What's New starts at public launch on December 3, 2026",()=>{
  const s=read("whats-new.html");
  assert.ok(s.includes('id="latest"'));
- assert.ok(s.includes('id="nov-16-2026-search-themes-help"'));
- assert.ok(s.includes("eight"));
+ assert.ok(s.includes('id="dec-03-2026-public-launch"'));
+ assert.ok(s.includes('id="dec-04-2026-confirmation-link"'));
+ assert.doesNotMatch(s,/id="(?:oct|nov)-|\bBeta Testing\b|CYBERSALE|Cyber Sale/i);
  assert.ok(s.includes("iPhone Safari"));
  assert.ok(s.length<10000);
- assert.ok(s.includes('id="nov-26-2026-beta-testing"'));
- assert.ok(s.includes("November 26 — Beta testing"));
+ const dates=[...s.matchAll(/<section class="release-entry[^"]*"[^>]*>\s*<h2>([A-Z][a-z]+ \d{1,2}, \d{4})\s*—/g)].map(m=>Date.parse(m[1]+" UTC"));
+ const count=(s.match(/<section class="release-entry/g)||[]).length;
+ assert.equal(dates.length,count,"Every published release has an explicit date");
+ assert.ok(dates.every((d,i)=>Number.isFinite(d)&&d>=Date.UTC(2026,11,3)&&(!i||d<=dates[i-1])));
 });
-
 test("Help Overview starts with task-based choices before the full directory",()=>{
  const i=read("index.html");
  const start=i.indexOf('class="help-featured"');
@@ -54,10 +59,10 @@ test("Help Overview starts with task-based choices before the full directory",()
   ['href="troubleshooting.html"','Something isn\'t working']
  ];
  for(const [target,text] of links)assert.ok(i.slice(start,directory).includes(target)&&i.slice(start,directory).includes(text),text);
- assert.ok(i.slice(start,directory).includes('href="beta-testing.html"'),"Accepted testers need a prominent path");
+ assert.ok(!i.includes('href="beta-testing.html"'),"Retired testing guide must not be linked");
  assert.ok(i.slice(start,directory).includes('href="videos.html"'),"Video alternative remains accessible");
- assert.equal(cards.length,24,"Directory retains every help topic");
- assert.equal(new Set(cards.map(card=>card.href)).size,24,"No guide is duplicated in the directory");
+ assert.equal(cards.length,23,"Directory retains every help topic");
+ assert.equal(new Set(cards.map(card=>card.href)).size,23,"No guide is duplicated in the directory");
 });
 test("Overview topic flow follows how a seller uses the app",()=>{
  const i=read("index.html");
