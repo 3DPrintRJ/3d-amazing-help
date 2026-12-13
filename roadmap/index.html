@@ -6,203 +6,18 @@
 <meta name="description" content="See what's available now and what's planned next for 3D Amazing Sales Manager.">
 <link rel="stylesheet" href="../styles.css?v=20261117-catalog-closeups">
 
-<style id="road-journey-theme">
-/* Single-page illustrated roadmap; all classes scoped to this page. */
-.road-journey-page{max-width:1130px;margin:0 auto;padding:34px 10px 45px}
-.road-journey-page h1{font-size:clamp(2.15rem,3.8vw,3.35rem);letter-spacing:-.045em;margin-top:13px}
-.road-journey-page .roadmap-lede{max-width:750px;color:#475467;font-size:1.14rem;line-height:1.55}
-.road-legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:22px 0 12px}
-.road-legend span{font-size:.94rem;color:#344054;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.road-legend .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
-.dot--next{background:#28754d}.dot--future{background:#315e90}.dot--deferred{background:#707782}
-.road-disclaimer{color:#475467;max-width:900px;line-height:1.55;border-left:4px solid #b99627;padding:9px 14px;background:#fffaf0;border-radius:6px}
-.road-scene{position:relative;max-width:1100px;height:auto;min-height:0;margin:20px auto 0;padding-bottom:12px;background:linear-gradient(105deg,rgba(232,245,235,.75),rgba(246,249,248,.4) 40%,rgba(237,244,232,.68));border:1px solid #e1e7dc;border-radius:24px;overflow:hidden}
-.winding-road-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.road-stop{min-height:172px;position:relative;z-index:1;display:flex;align-items:flex-start;padding-top:12px}
-.road-stop--left{justify-content:flex-start;padding-left:2.3%}
-.road-stop--right{justify-content:flex-end;padding-right:2.3%}
-.road-pin{position:absolute;z-index:3;left:var(--stop-x);top:74px;transform:translate(-50%,-50%);width:40px;height:40px;background:#fefaf0;border:5px solid #263140;border-radius:50%;font-size:1rem;font-weight:900;color:#263140;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.road-stop--next .road-pin{border-color:#28754d;color:#28754d}
-.road-stop--future .road-pin{border-color:#315e90;color:#315e90}
-.road-stop--deferred .road-pin{border-color:#707782;color:#707782}
-.road-card{position:relative;width:38%;background:#fff;border:1px solid #d4dce4;border-radius:16px;padding:13px 15px 14px;box-shadow:0 9px 20px rgba(30,40,50,.1);min-height:112px}
-.road-card:after{content:"";position:absolute;top:65px;width:16px;height:3px;background:#d6b64c}
-.road-stop--left .road-card:after{right:-16px}
-.road-stop--right .road-card:after{left:-16px}
-.road-card h3{font-size:1.18rem;line-height:1.25;margin:0 0 7px;color:#172033}
-.road-card p{font-size:.96rem;line-height:1.47;color:#475467;margin:0}
-.road-card .road-tiny{font-size:.81rem;margin-top:6px}
-.road-status{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.045em;margin:0 0 9px}
-.road-status--start{color:#855900}.road-status--next{color:#28754d}.road-status--future{color:#315e90}.road-status--deferred{color:#67727e}
-.road-sign{position:absolute;top:-29px;left:12px;font-size:.73rem;font-weight:900;letter-spacing:.06em;color:#fff;background:#344054;border:2px solid #fff;border-radius:7px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.road-start-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #93680d;background:#d6b64c;color:#172033;font-weight:800;font-size:.96rem;border-radius:9px;padding:11px 13px;margin-top:12px;min-height:44px;cursor:pointer}
-.road-start-button:hover,.road-start-button:focus-visible{background:#e7c968;outline-offset:3px}
-.road-end{max-width:890px;margin:24px auto 10px;padding:23px 25px;background:#fff;border:1px solid #dbe2ea;border-radius:18px}
-.road-end h2{margin-top:0}
-.road-end p{font-size:1rem;line-height:1.55}
-.road-end-link{margin-left:18px;font-weight:700}
-.current-dialog{width:min(940px,95vw);max-height:min(88vh,950px);border:0;border-radius:19px;padding:23px;background:#fff;color:#172033;box-shadow:0 25px 70px rgba(0,0,0,.3);overflow:auto}
-.current-dialog::backdrop{background:rgba(16,24,40,.65)}
-.current-dialog-header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-.current-dialog-header h2{font-size:1.75rem;margin:0 0 8px}
-.current-dialog-header p{color:#475467;font-size:1rem;line-height:1.5;margin:0}
-.current-dialog-close{font:inherit;font-size:1.5rem;min-width:44px;min-height:44px;border:1px solid #dbe2ea;border-radius:50%;background:#fff;cursor:pointer}
-.current-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}
-.current-feature{border:1px solid #dbe2ea;border-radius:11px;padding:15px;background:#f8fafc}
-.current-feature h3{font-size:1.08rem;margin:0 0 7px}
-.current-feature p{font-size:.97rem;color:#475467;line-height:1.48;margin:0}
-.current-dialog-footer{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:15px}
-.current-dialog-footer .road-start-button{margin:0}
-@media (max-width: 850px){
- .road-journey-page{padding:20px 0 30px}
- .road-scene{height:auto;padding:22px 12px 16px 52px}
- .winding-road-svg{display:none}
- .road-scene:before{content:"";position:absolute;top:0;bottom:0;left:25px;width:8px;background:#555f6c;border-left:1px solid #263140;border-right:1px solid #263140;border-radius:8px}
- .road-scene:after{content:"";position:absolute;top:8px;bottom:8px;left:28px;border-left:2px dashed #f8f1d5}
- .road-stop,.road-stop--left,.road-stop--right{height:auto;min-height:0;display:block;padding:0;margin:0 0 25px}
- .road-card{width:100%;min-height:0;padding:15px}
- .road-card:after{display:none}
- .road-pin{left:-23px;top:64px;width:31px;height:31px;border-width:4px;font-size:.78rem}
- .road-sign{position:static;display:inline-block;margin:-4px 0 8px}
- .current-feature-grid{grid-template-columns:1fr}
-}
-@media (max-width: 600px){
- .road-scene{margin-top:18px;border-radius:14px}
- .roadmap-lede{font-size:1rem!important}
- .road-journey-page .road-card h3{font-size:1.09rem}
- .road-journey-page .road-card p{font-size:.95rem}
- .road-end{padding:18px}
- .road-end-link{display:block;margin:14px 0 0}
- .current-dialog{padding:16px}
- .current-dialog-header h2{font-size:1.35rem}
-}
-@media print{
- .road-scene{height:auto;background:none;border:0}
- .winding-road-svg,.road-pin,.road-start-button{display:none}
- .road-stop{height:auto;display:block;padding:0;margin:0 0 12px}
- .road-card{width:100%;box-shadow:none;break-inside:avoid}
- .current-dialog{display:none}
-}
-
-/* Compact mobile Roadmap introduction: retain the illustrated road and content. */
-@media screen and (max-width:600px){
- .road-journey-page{padding-top:8px!important;padding-bottom:22px!important}
- .road-journey-page > .back{display:inline-block;margin-bottom:9px!important}
- .road-journey-page .roadmap-eyebrow{margin:8px 0 5px!important}
- .road-journey-page > h1{margin:4px 0 8px!important;font-size:2.15rem!important;line-height:1.12}
- .road-journey-page .roadmap-lede{margin:6px 0 10px!important;line-height:1.38!important}
- .road-journey-page > .article-meta{margin:8px 0!important}
- .road-journey-page .road-start-button{margin-top:8px}
- .road-legend{margin:12px 0 8px!important;gap:5px 15px!important}
- .road-disclaimer{padding:8px 11px!important;margin:10px 0!important;line-height:1.4}
- .road-scene{margin-top:12px!important;padding-top:16px;padding-bottom:8px}
- .road-stop,.road-stop--left,.road-stop--right{margin-bottom:15px}
- .road-end{margin-top:14px;padding:14px}
-}
+<style id="option-c-roadmap">
+body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;border-color:#15345B}.topbar a,.topbar .brand,.topbar .brand span,.topbar nav a{color:#fff}.topbar nav a.active{border-color:#E58A2B}.topbar .app-return{background:#E58A2B;color:#15345B}
+.road-journey-page{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:22px 16px 32px;overflow-wrap:anywhere}.road-journey-page h1,.road-journey-page h2,.road-journey-page h3{color:#15345B;letter-spacing:-.025em}.road-journey-page h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0 10px}.roadmap-eyebrow{color:#15345B;margin:12px 0 0}.roadmap-lede{font-size:1.06rem;max-width:740px;margin:0 0 6px;line-height:1.5}.road-journey-page .article-meta{color:#59636F;margin:8px 0 14px;font-size:.88rem}.road-journey-page .back{color:#15345B;font-weight:700}.road-disclaimer{border-left:4px solid #E58A2B;padding:10px 12px;background:#FFF1E0;border-radius:5px;margin:12px 0 20px;font-size:.94rem}
+.road-section{margin:20px 0}.road-section-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}.road-section-heading h2{font-size:1.55rem;margin:0}.road-section-heading p{margin:0;color:#2F3640;font-size:.91rem}.road-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.road-stop{min-width:0;display:flex}.road-card{width:100%;background:white;border:1px solid #D2D8DF;border-left:4px solid #15345B;border-radius:9px;padding:14px;box-sizing:border-box}.road-stop--next .road-card{border-left-color:#E58A2B}.road-stop--deferred .road-card{border-left-color:#79828D}.road-card h3{font-size:1.1rem;line-height:1.3;margin:0 0 7px}.road-card p{font-size:.95rem;line-height:1.5;margin:0;color:#2F3640}.road-status{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.045em;margin:0 0 6px;color:#15345B}.road-status--next{color:#8B470B}.road-status--deferred{color:#59636F}.road-pin,.road-sign,.winding-road-svg,.road-tiny,.road-legend,.road-end{display:none}
+.road-start-button,.road-top-action{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;border:1px solid #E58A2B;background:#E58A2B;color:#15345B;font:inherit;font-weight:800;border-radius:8px;padding:9px 14px;text-decoration:none;cursor:pointer;margin-top:10px}.road-start-button:hover,.road-top-action:hover{background:#FFB65F}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #15345B;outline-offset:3px}.road-community-stop{margin:24px 0;padding:16px;background:white;border:1px solid #D2D8DF;border-radius:10px}.road-community-heading h2{margin:0 0 6px;font-size:1.55rem}.road-community-heading p{margin:0 0 10px}.road-ideas-heading{display:none}.road-ideas-controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.road-ideas-controls label,.road-idea-fields label{display:grid;gap:5px;font-weight:700;font-size:.93rem}.road-ideas-controls select,.road-idea-fields input,.road-idea-fields textarea{box-sizing:border-box;min-height:44px;min-width:0;border:1px solid #B6C1CD;border-radius:8px;background:#fff;color:#2F3640;padding:9px 12px;font:inherit}.road-ideas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.idea-card{display:flex;gap:10px;min-width:0;padding:12px;border:1px solid #D2D8DF;border-radius:8px;background:#FAFBFC}.idea-card-body{flex:1;min-width:0}.idea-card-title{margin:0 0 5px;font-size:1rem}.idea-card-description{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem;margin:0 0 8px}.idea-vote{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:flex-start;min-height:48px;min-width:64px;background:#fff;color:#15345B;border:1px solid #D2D8DF;border-radius:8px;cursor:pointer;padding:6px}.idea-vote span{font-size:.76rem;font-weight:700}.idea-vote:disabled{cursor:default;opacity:.8}.idea-vote.is-voted{border-color:#28754d;color:#28754d}.idea-meta{display:flex;gap:6px;flex-wrap:wrap}.idea-status{font-size:.8rem;font-weight:700;color:#15345B}.idea-official{font-size:.8rem;color:#59636F}.idea-vote-message,.road-idea-message{font-size:.85rem;color:#235D42;overflow-wrap:anywhere}.is-error{color:#A62D29}.milestone-votes{margin-top:10px;padding-top:8px;border-top:1px solid #D2D8DF}.milestone-votes .idea-vote{flex-direction:row;gap:8px}.road-idea-form{margin-top:18px;border-top:1px solid #D2D8DF;padding-top:16px}.road-idea-form h3{margin:0 0 6px}.road-idea-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea-detail-label{grid-column:1/-1}.road-idea-fields textarea{width:100%;min-height:105px;resize:vertical}.road-idea-note,.road-ideas-empty{font-size:.9rem;color:#59636F}
+.current-dialog{box-sizing:border-box;width:min(900px,94vw);max-height:88vh;overflow:auto;background:#fff;color:#2F3640;border:1px solid #D2D8DF;border-radius:12px;padding:20px}.current-dialog::backdrop{background:#15345BAA}.current-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.current-dialog-close{min-width:44px;min-height:44px;font-size:1.5rem;background:white;border:1px solid #D2D8DF;border-radius:8px;color:#15345B;cursor:pointer}.current-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.current-feature{background:#FAFBFC;border:1px solid #D2D8DF;border-radius:8px;padding:12px}.current-feature h3{font-size:1rem;margin:0 0 6px}.current-feature p{font-size:.94rem;margin:0}.current-dialog-footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+@media(max-width:650px){.road-journey-page{padding:14px 12px 24px}.road-grid,.road-ideas-list,.current-feature-grid,.road-idea-fields{grid-template-columns:1fr}.road-section{margin:16px 0}.road-card{padding:12px}.road-community-stop{padding:12px}.idea-detail-label{grid-column:auto}.road-idea-fields input,.road-idea-fields textarea{font-size:16px}.road-section-heading{gap:4px}.topbar nav{flex-wrap:wrap}}
+@media print{.road-start-button,.road-top-action,.current-dialog,.idea-vote{display:none}.road-card{break-inside:avoid}}
 </style>
-
-<style id="community-ideas-theme">
-/* Community roadmap board stays concise; long illustrated journey is collapsible. */
-.road-ideas-board{background:#fff;border:1px solid #d9e0e8;border-radius:18px;margin:24px 0 15px;padding:22px;box-shadow:0 4px 16px rgba(16,24,40,.05)}
-.road-ideas-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.road-ideas-heading h2{margin:0 0 6px;font-size:1.75rem}
-.road-ideas-heading p{margin:0 0 12px;color:#475467}
-.road-ideas-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.road-ideas-actions a,.road-ideas-actions button{font-size:.97rem;min-height:44px}
-.road-ideas-controls{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
-.road-ideas-controls label{display:grid;gap:5px;color:#344054;font-size:.94rem;font-weight:700}
-.road-ideas-controls select{background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:9px 12px;color:#172033;min-height:44px;min-width:170px;font-size:1rem}
-.road-ideas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.idea-card{padding:14px;border:1px solid #d6dfea;border-radius:13px;background:#f9fafb;display:flex;gap:13px;min-width:0}
-.idea-vote{display:flex;flex:0 0 74px;align-self:flex-start;flex-direction:column;align-items:center;justify-content:center;border-radius:11px;border:1px solid #cad4df;background:#fff;padding:10px 4px;cursor:pointer;color:#233449;min-height:83px}
-.idea-vote:hover,.idea-vote:focus-visible{border-color:#b9912d;background:#fffaf0}
-.idea-vote:disabled{opacity:.76;cursor:default}
-.idea-vote.is-voted{border-color:#27704a;background:#e9f7ed}
-.idea-vote strong{font-size:1.25rem;line-height:1.2}
-.idea-vote span{font-size:.76rem;font-weight:800}
-.idea-vote-message{font-size:.83rem;line-height:1.35;color:#245a40;font-weight:700;margin:8px 0 0;overflow-wrap:anywhere}
-.idea-vote-message.is-error{color:#aa2929}
-.idea-card-body{min-width:0;flex:1}
-.idea-card-title{font-size:1.04rem;font-weight:800;color:#172033;margin:0 0 5px;overflow-wrap:anywhere}
-.idea-card-description{color:#475467;font-size:.94rem;line-height:1.45;margin:0 0 9px;white-space:pre-wrap;overflow-wrap:anywhere}
-.idea-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.idea-status{border-radius:999px;background:#e9eef6;color:#344054;padding:3px 9px;font-size:.79rem;font-weight:800}
-.idea-status--planned{background:#e7eff9;color:#1d4d7b}
-.idea-status--in_progress{background:#ebf7ec;color:#22603c}
-.idea-status--shipped{background:#dff5e6;color:#225a37}
-.idea-status--not_planned{background:#f0f1f4;color:#667085}
-.idea-official{font-size:.79rem;font-weight:750;color:#9b6b00}
-.road-ideas-empty{padding:20px;border-radius:12px;background:#f8fafc;color:#475467}
-.road-idea-form{margin:19px 0 0;border-top:1px solid #e5eaf0;padding-top:18px}
-.road-idea-form h3{margin:0 0 8px;font-size:1.3rem}
-.road-idea-form p{margin:0 0 13px;color:#475467}
-.road-idea-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.road-idea-fields label{display:grid;gap:6px;font-size:.96rem;font-weight:750}
-.road-idea-fields .idea-detail-label{grid-column:1/-1}
-.road-idea-fields input,.road-idea-fields textarea{background:#fff;border:1px solid #bfcbd9;border-radius:9px;padding:11px 12px;color:#172033;width:100%;font:inherit;font-size:1rem}
-.road-idea-fields textarea{min-height:106px;resize:vertical}
-.road-idea-form button{margin-top:14px}
-.road-idea-note{margin-top:10px!important;font-size:.9rem!important;color:#475467}
-.road-idea-message{min-height:22px;margin-top:8px;font-weight:700;color:#235d42}
-.road-idea-message.is-error{color:#9d2727}
-.road-journey-toggle{margin:20px 0 28px}
-.road-journey-toggle>summary{cursor:pointer;background:#fff;border:1px solid #d9e0e8;border-radius:12px;padding:14px 17px;font-weight:800;font-size:1.08rem;color:#243b53;list-style-position:inside}
-.road-journey-toggle[open]>summary{border-color:#b9912d;background:#fff8e6}
-.road-journey-toggle>.road-scene{margin-top:12px}
-.road-top-action{display:inline-flex;align-items:center;padding:10px 15px;min-height:44px;background:#d6b64c;border-radius:9px;border:1px solid #967019;color:#172033;font-weight:800;cursor:pointer}
-.road-top-action:hover{background:#edce68}
-.road-end{display:none}
-@media(max-width:720px){
- .road-ideas-board{padding:16px}
- .road-ideas-list{grid-template-columns:1fr}
- .road-idea-fields{grid-template-columns:1fr}
- .road-idea-fields .idea-detail-label{grid-column:auto}
- .road-ideas-actions{width:100%}
- .road-ideas-heading h2{font-size:1.5rem}
- .road-ideas-controls select{min-width:140px}
- .road-ideas-board .road-idea-form input,.road-ideas-board .road-idea-form textarea{font-size:16px}
-}
-</style>
-<style id="roadmap-unified-layout">
-/* The roadmap and voting share one route. No separate collapsible board. */
-.road-journey-toggle{margin:12px 0 22px}
-.road-scene{background:linear-gradient(105deg,#e8f3e9,#f5f8f5 60%,#ecf3e9)}
-.winding-road-svg{height:1910px;bottom:auto}
-.road-stop{min-height:174px}
-.road-card{padding:12px 15px;min-height:0}
-.road-card h3{font-size:1.08rem}
-.road-card p{font-size:.91rem;line-height:1.4}
-.road-pin{top:70px}
-.road-community-stop{position:relative;z-index:2;margin:15px 20px 20px;padding:18px;border-radius:18px;background:#f8fafc;border:1px solid #d9e0e8}
-.road-community-heading{margin:0 0 8px}
-.road-community-heading h2{font-size:1.35rem;margin:0 0 5px}
-.road-community-heading p{margin:0;color:#475467}
-.road-ideas-board{margin:10px 0 0;padding:16px;border:0;box-shadow:none;background:transparent}
-.road-ideas-heading{display:none}
-.road-ideas-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-.road-stop .milestone-votes{margin-top:12px;padding-top:10px;border-top:1px solid #e3e8ef}
-.road-stop .milestone-votes .idea-card{padding:9px;background:#f8fafc}
-.road-stop .milestone-votes .idea-card-description{font-size:.84rem}
-.road-stop .milestone-votes .idea-card-title{font-size:.93rem}
-.road-stop .milestone-votes .idea-vote{min-height:65px;flex-basis:64px}
-.road-community-stop .road-idea-form{margin-top:18px}
-@media(max-width:850px){
- .road-scene{padding:18px 10px 12px 43px}
- .road-stop{min-height:0;margin-bottom:13px}
- .road-pin{top:55px}
- .road-community-stop{margin:12px 0 12px -34px;padding:12px}
- .road-ideas-list{grid-template-columns:1fr}
-}
-@media(min-width:851px){
- .road-stop--left{padding-left:2%}
- .road-stop--right{padding-right:2%}
-}
- .road-stop .milestone-votes{margin-top:10px;padding-top:10px;border-top:1px solid #e3e8ef}
- .road-stop .milestone-votes .idea-vote{width:105px;min-height:48px;display:flex;flex-direction:row;gap:8px;padding:6px 10px;align-items:center}
- .road-stop .milestone-votes .idea-vote strong{font-size:1.1rem}
- .road-stop .milestone-votes .idea-vote span{font-size:.72rem}
- .road-stop .milestone-votes .idea-vote-message{margin:5px 0 0}
-</style>
+<link rel="canonical" href="https://help.3damazing.com/roadmap/">
+<link rel="icon" type="image/svg+xml" href="https://www.3damazing.com/favicon.svg">
+<meta name="theme-color" content="#15345B">
 </head>
 <body>
 <header class="topbar">
@@ -210,7 +25,7 @@
 <nav aria-label="Primary navigation">
 <a class="whats-new-nav" href="../whats-new.html">What's New</a>
 <a class="roadmap-nav active" aria-current="page" href="./">Roadmap</a>
-<a href="https://3damazing.com">3damazing.com</a>
+<a href="https://www.3damazing.com/">3damazing.com</a>
 <a class="app-return" href="https://app.3damazing.com">← Return to App</a>
 </nav>
 </header>
@@ -219,43 +34,30 @@
 <a class="back" href="../index.html">← Help Center</a>
 <p class="eyebrow roadmap-eyebrow">3D Amazing Sales Manager</p>
 <h1>The Road Ahead</h1>
-<p class="roadmap-lede">Follow the winding road from our current release to what we are planning next for makers, crafters, and small product sellers.</p>
-<p class="article-meta">Updated October 17, 2026 · Version 1.1</p>
-<button type="button" class="road-top-action" id="open-current-top" aria-controls="current-features-dialog" aria-haspopup="dialog">Show Current Features →</button>
-<div class="road-legend" aria-label="Roadmap status key">
-<span><i class="dot dot--next" aria-hidden="true"></i> Coming next</span>
-<span><i class="dot dot--future" aria-hidden="true"></i> Further ahead</span>
-<span><i class="dot dot--deferred" aria-hidden="true"></i> Under consideration</span>
-</div>
-<p class="road-disclaimer"><strong>Roadmap:</strong> These plans show direction, not release dates. Priorities may change based on customer feedback and development requirements.</p>
+<p class="roadmap-lede">See what is available now and what is planned next for makers, crafters and small product sellers.</p>
+<p class="article-meta">Updated December 13, 2026 · Roadmap Version 1.2</p>
+<p><a href="#community-road-stop">Vote or suggest a feature</a></p>
+<p class="road-disclaimer">Plans show direction, not promised release dates. Priorities may change based on customer feedback and development requirements.</p>
 
-<div class="road-journey-toggle" id="visual-roadmap">
-<section class="road-scene" aria-label="Winding road of upcoming features">
-<svg class="winding-road-svg" viewBox="0 0 1100 2585" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<path d="M 545 110 C 560.0 149.2 646.7 266.7 635 345 C 623.3 423.3 476.2 501.7 475 580 C 473.8 658.3 628.0 736.7 628 815 C 628.0 893.3 475.5 971.7 475 1050 C 474.5 1128.3 624.5 1206.7 625 1285 C 625.5 1363.3 479.2 1441.7 478 1520 C 476.8 1598.3 619.3 1676.7 618 1755 C 616.7 1833.3 469.7 1911.7 470 1990 C 470.3 2068.3 609.2 2146.7 620 2225 C 630.8 2303.3 549.2 2420.8 535 2460" fill="none" stroke="#1e293b" stroke-width="116" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 545 110 C 560.0 149.2 646.7 266.7 635 345 C 623.3 423.3 476.2 501.7 475 580 C 473.8 658.3 628.0 736.7 628 815 C 628.0 893.3 475.5 971.7 475 1050 C 474.5 1128.3 624.5 1206.7 625 1285 C 625.5 1363.3 479.2 1441.7 478 1520 C 476.8 1598.3 619.3 1676.7 618 1755 C 616.7 1833.3 469.7 1911.7 470 1990 C 470.3 2068.3 609.2 2146.7 620 2225 C 630.8 2303.3 549.2 2420.8 535 2460" fill="none" stroke="#555f6c" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 545 110 C 560.0 149.2 646.7 266.7 635 345 C 623.3 423.3 476.2 501.7 475 580 C 473.8 658.3 628.0 736.7 628 815 C 628.0 893.3 475.5 971.7 475 1050 C 474.5 1128.3 624.5 1206.7 625 1285 C 625.5 1363.3 479.2 1441.7 478 1520 C 476.8 1598.3 619.3 1676.7 618 1755 C 616.7 1833.3 469.7 1911.7 470 1990 C 470.3 2068.3 609.2 2146.7 620 2225 C 630.8 2303.3 549.2 2420.8 535 2460" fill="none" stroke="#f8f1d5" stroke-width="5" stroke-dasharray="22 24" stroke-linecap="round"/>
-</svg>
-<div class="road-stop road-stop--left road-stop--start" id="road-start" style="--stop-x:49.55%;--stop-num:1">
-<div class="road-pin" aria-hidden="true">★</div>
+<div id="visual-roadmap"><section class="road-section"><div class="road-section-heading"><h2>Now</h2><p>Current public release</p></div><div class="road-stop road-stop--left road-stop--start" id="road-start">
+
 <div class="road-card">
-<span class="road-sign">START</span>
+
 <div class="road-status road-status--start">current release</div>
-<h3>The road starts here</h3>
-<p>See everything 3D Amazing already does in the current release, then follow the road to the features we are planning next.</p>
-<button type="button" class="road-start-button" id="open-current" aria-haspopup="dialog" aria-controls="current-features-dialog">Show Current Features <span aria-hidden="true">→</span></button><p class="road-tiny">Opens an overview here—no page change.</p>
-</div></div>
-<div class="road-stop road-stop--right road-stop--next" id="milestone-1" style="--stop-x:57.73%;--stop-num:2">
-<div class="road-pin" aria-hidden="true">1</div>
+<h3>Available today</h3>
+<p>Product costing, inventory, quotes, invoices, Quick Sales, payments, events, reports and Practice. Plan limits and setup requirements apply.</p>
+<button type="button" class="road-start-button" id="open-current" aria-haspopup="dialog" aria-controls="current-features-dialog">Show Current Features <span aria-hidden="true">→</span></button>
+</div></div><p class="article-meta"><a href="../whats-new.html">View recent releases</a> · <a href="https://www.3damazing.com/pricing">Compare plans</a></p></section><section class="road-section"><div class="road-section-heading"><h2>Next</h2><p>Planned priorities — not yet available</p></div><div class="road-grid"><div class="road-stop road-stop--right road-stop--next" id="milestone-1">
+
 <div class="road-card">
-<span class="road-sign">NEXT STOP</span>
+
 <div class="road-status road-status--next">Coming next</div>
 <h3>Etsy shop integration</h3>
 <p>Connect an Etsy shop, match listings to Catalog products, and import marketplace orders, fees, refunds, and tax information with duplicate protection.</p>
 
 </div></div>
-<div class="road-stop road-stop--left road-stop--next" id="milestone-2" style="--stop-x:43.18%;--stop-num:3">
-<div class="road-pin" aria-hidden="true">2</div>
+<div class="road-stop road-stop--left road-stop--next" id="milestone-2">
+
 <div class="road-card">
 
 <div class="road-status road-status--next">Coming next</div>
@@ -263,8 +65,8 @@
 <p>Offer PayPal as an optional payment method alongside a seller's existing card processor, subject to provider requirements and testing.</p>
 
 </div></div>
-<div class="road-stop road-stop--right road-stop--next" id="milestone-3" style="--stop-x:57.09%;--stop-num:4">
-<div class="road-pin" aria-hidden="true">3</div>
+<div class="road-stop road-stop--right road-stop--next" id="milestone-3">
+
 <div class="road-card">
 
 <div class="road-status road-status--next">Coming next</div>
@@ -272,26 +74,25 @@
 <p>Build on the available sales-tax CSV exports with collected-tax reconciliation, refunds, and marketplace-remitted tax reporting. Current exports report tax charged, not necessarily tax collected or remitted.</p>
 
 </div></div>
-<div class="road-stop road-stop--left road-stop--next" id="milestone-4" style="--stop-x:43.18%;--stop-num:5">
-<div class="road-pin" aria-hidden="true">4</div>
+<div class="road-stop road-stop--left road-stop--next" id="milestone-4">
+
 <div class="road-card">
 
 <div class="road-status road-status--next">Coming next</div>
 <h3>Schedule C Tax Prep Packet</h3>
 <p>Prepare business sales and expense summaries to help sellers organize records for a tax professional. Not tax filing or advice.</p>
 
-</div></div>
-<div class="road-stop road-stop--right road-stop--future" id="milestone-5" style="--stop-x:56.82%;--stop-num:6">
-<div class="road-pin" aria-hidden="true">5</div>
+</div></div></div></section><section class="road-section"><div class="road-section-heading"><h2>Later</h2><p>Future development priorities</p></div><div class="road-grid"><div class="road-stop road-stop--right road-stop--future" id="milestone-5">
+
 <div class="road-card">
-<span class="road-sign">FURTHER AHEAD</span>
+
 <div class="road-status road-status--future">Further ahead</div>
 <h3>Shopify integration</h3>
 <p>Connect additional online sales channels to the same Catalog and reporting workflow after Etsy.</p>
 
 </div></div>
-<div class="road-stop road-stop--left road-stop--future" id="milestone-6" style="--stop-x:43.45%;--stop-num:7">
-<div class="road-pin" aria-hidden="true">6</div>
+<div class="road-stop road-stop--left road-stop--future" id="milestone-6">
+
 <div class="road-card">
 
 <div class="road-status road-status--future">Further ahead</div>
@@ -299,26 +100,25 @@
 <p>Evaluate Amazon Selling Partner API and TikTok Shop integrations as seller demand grows.</p>
 
 </div></div>
-<div class="road-stop road-stop--right road-stop--future" id="milestone-7" style="--stop-x:56.18%;--stop-num:8">
-<div class="road-pin" aria-hidden="true">7</div>
+<div class="road-stop road-stop--right road-stop--future" id="milestone-7">
+
 <div class="road-card">
 
 <div class="road-status road-status--future">Further ahead</div>
 <h3>Expanded marketplace reconciliation</h3>
 <p>More detailed settlement, fee, and sales-channel reporting once the initial import workflow is proven.</p>
 
-</div></div>
-<div class="road-stop road-stop--left road-stop--deferred" id="milestone-8" style="--stop-x:42.73%;--stop-num:9">
-<div class="road-pin" aria-hidden="true">8</div>
+</div></div></div></section><section class="road-section"><div class="road-section-heading"><h2>Under consideration</h2><p>Ideas being evaluated or deferred</p></div><div class="road-grid"><div class="road-stop road-stop--left road-stop--deferred" id="milestone-8">
+
 <div class="road-card">
-<span class="road-sign">SCENIC ROUTE</span>
+
 <div class="road-status road-status--deferred">Under consideration</div>
 <h3>Multi-user / teams</h3>
 <p>For now, 3D Amazing is designed around one business owner. Team access may be considered later.</p>
 
 </div></div>
-<div class="road-stop road-stop--right road-stop--deferred" id="milestone-9" style="--stop-x:56.36%;--stop-num:10">
-<div class="road-pin" aria-hidden="true">9</div>
+<div class="road-stop road-stop--right road-stop--deferred" id="milestone-9">
+
 <div class="road-card">
 
 <div class="road-status road-status--deferred">Under consideration</div>
@@ -326,16 +126,15 @@
 <p>Additional processor integrations, such as Clover, remain under consideration rather than in active development.</p>
 
 </div></div>
-<div class="road-stop road-stop--left road-stop--deferred" id="milestone-10" style="--stop-x:48.64%;--stop-num:11">
-<div class="road-pin" aria-hidden="true">10</div>
+<div class="road-stop road-stop--left road-stop--deferred" id="milestone-10">
+
 <div class="road-card">
 
 <div class="road-status road-status--deferred">Under consideration</div>
 <h3>Unified commerce services</h3>
 <p>Third-party services for connecting many marketplaces are being deferred while we focus on direct integrations.</p>
 
-</div></div>
-<div class="road-community-stop" id="community-road-stop"><div class="road-community-heading"><h2>Community ideas on the road</h2><p>Vote on approved ideas and suggest what should come next. When a suggestion matches a milestone, its votes appear with that stop.</p></div><section class="road-ideas-board" id="ideas" aria-labelledby="ideas-heading">
+</div></div></div></section><div class="road-community-stop" id="community-road-stop"><div class="road-community-heading"><h2>Community ideas &amp; voting</h2><p>Vote on approved ideas or suggest an improvement. Votes for matching roadmap features appear next to those features.</p></div><section class="road-ideas-board" id="ideas" aria-labelledby="ideas-heading">
  <div class="road-ideas-heading"><div><p class="eyebrow">Help shape 3D Amazing</p><h2 id="ideas-heading">Feature ideas &amp; voting</h2>
  <p>See what other makers have suggested, vote for improvements you want, or send us your own idea.</p></div>
  <div class="road-ideas-actions"><a class="road-top-action" href="#idea-form">Suggest an Idea ↓</a></div></div>
@@ -357,7 +156,6 @@
  <p class="road-idea-note">Your idea is reviewed before publication. We never publicly display your email. Voting helps us prioritize but doesn't guarantee a release.</p>
  </form>
  </section></div>
-</section>
 </div>
 <section class="road-end">
 <p class="eyebrow">End of the road—for now</p>
