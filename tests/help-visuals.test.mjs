@@ -80,11 +80,12 @@ test("all Help images have meaningful alternative text and working links",()=>{
   }
 });
 
-test("Appearance shows all eight real account-theme palettes and remains text accessible",()=>{
+test("Appearance shows all seven real account-theme palettes and remains text accessible",()=>{
   const html=read("appearance.html"),css=read("styles.css");
-  for(const label of ["Original Navy &amp; Gold","Midnight &amp; Gold","Teal &amp; Copper","Slate &amp; Evergreen","Indigo &amp; Coral","Ocean &amp; Sand","Plum &amp; Orchid","Graphite &amp; Citrus"])assert.ok(html.includes(label),label);
+  for(const label of ["Original Navy &amp; Gold","Teal &amp; Copper","Slate &amp; Evergreen","Indigo &amp; Coral","Ocean &amp; Sand","Plum &amp; Orchid","Graphite &amp; Citrus"])assert.ok(html.includes(label),label);
   for(const color of ["#172033","#D6B64C","#155C63","#A75B2C","#164B70","#9ABB35"])assert.ok(html.includes(color),color);
-  assert.equal((html.match(/class="help-theme-preview"/g)||[]).length,8);
+  assert.equal((html.match(/class="help-theme-preview"/g)||[]).length,7);
+  assert.ok(!html.includes("background-color:#17253F"),"retired theme has no palette card");
   assert.ok(css.includes(".help-theme-grid{display:grid"));
   assert.ok(css.includes("@media(max-width:720px)"));
   assert.ok(html.includes("palette samples, not screenshots"));
