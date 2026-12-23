@@ -24,7 +24,8 @@ test("Retired testing guide redirects and current customer Help stays available"
 });
 test("Appearance, Practice, Plan and Search facts remain accurate",()=>{
  const appearance=read("appearance.html"),practice=read("practice-workspace.html"),faq=read("faq.html"),search=read("search.html");
- for(const theme of ["Current Appearance","Midnight &amp; Gold","Teal &amp; Copper","Slate &amp; Evergreen","Indigo &amp; Coral","Ocean &amp; Sand","Plum &amp; Orchid","Graphite &amp; Citrus"])assert.ok(appearance.includes(theme),theme);
+ for(const theme of ["Original Navy &amp; Gold","Midnight &amp; Gold","Teal &amp; Copper","Slate &amp; Evergreen","Indigo &amp; Coral","Ocean &amp; Sand","Plum &amp; Orchid","Graphite &amp; Citrus"])assert.ok(appearance.includes(theme),theme);
+ assert.ok(appearance.includes("Current Theme")&&!appearance.includes("<strong>Current Appearance</strong>"),"Active theme label is distinct from original theme name");
  assert.ok(appearance.includes("No theme has been certified"));
  assert.ok(practice.includes("Business Profile &amp; Practice"));
  assert.ok(practice.includes('data-app-target="/settings?section=business&amp;focus=reset-practice"'));
