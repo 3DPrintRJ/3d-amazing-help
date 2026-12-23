@@ -29,7 +29,7 @@ test("Appearance, Practice, Plan and Search facts remain accurate",()=>{
  assert.ok(practice.includes("Business Profile &amp; Practice"));
  assert.ok(practice.includes('data-app-target="/settings?section=business&amp;focus=reset-practice"'));
  assert.ok(practice.includes("real Business or Blank Practice"));
- for(const phrase of ["Starter includes 10 Catalog items, 5 saved Customers, 20 completed sales","Maker includes 25 Catalog items, 20 saved Customers, 35 completed sales","1 Event per month","2 Events per month","Pro has no limits","$2.95","$9.95","$99.50","$14.95","$149.50","21-day trial","no automatic charge"])assert.ok(faq.includes(phrase),phrase);
+ for(const phrase of ["Starter includes 10 Catalog items, 5 saved Customers, 20 completed sales","Maker includes 25 Catalog items, 20 saved Customers, 35 completed sales","1 Event per month","2 Events per month","Pro has no limits","$2.95","$9.95","$99.50","$14.95","$149.50","14-day trial","no automatic charge"])assert.ok(faq.includes(phrase),phrase);
  assert.doesNotMatch(faq,/\bFree plan\b|\bUnrestricted plan\b|10 completed sales total/i);
  assert.ok(faq.includes("Full Restore replaces that Business"));
  assert.ok(search.includes("Settings &amp; features")&&search.includes("Reset Sample Practice"));
