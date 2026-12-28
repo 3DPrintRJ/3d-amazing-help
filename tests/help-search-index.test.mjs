@@ -81,3 +81,20 @@ test("Overview topic flow follows how a seller uses the app",()=>{
  assert.ok(css.includes('.help-home .help-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'),"Desktop layout groups links by task");
  assert.ok(css.includes('@media(max-width:780px)'),"Guide remains readable on a phone");
 });
+
+
+test("December 28 Help links account recovery and current releases",()=>{
+ const recovery='href="https://app.3damazing.com/resend-confirmation"';
+ for(const p of ["getting-started.html","password-help.html","troubleshooting.html"])assert.ok(read(p).includes(recovery),p);
+ assert.ok(matches("resend confirmation").includes("password-help.html"));
+ assert.ok(matches("exact match").includes("search.html"));
+ const s=read("whats-new.html");
+ for(const id of ["dec-28-2026-confirmation-recovery","dec-23-2026-search-matching","dec-23-2026-assembly-pricing","dec-23-2026-current-theme","dec-23-2026-starter-trial"])assert.ok(s.includes('id="'+id+'"'),id);
+ assert.equal((s.match(/class="release-entry latest-release"/g)||[]).length,1);
+ assert.ok(read("index.html").includes("Choose among seven themes"));
+ assert.ok(read("settings.html").includes("plans have seven themes"));
+ const roadmap=read("roadmap/index.html");
+ for(let i=1;i<=10;i++)assert.equal((roadmap.match(new RegExp('id="milestone-'+i+'"','g'))||[]).length,1,"Keep voting milestone "+i);
+ assert.ok(roadmap.includes('id="milestone-csv-import"'));
+ assert.match(roadmap,/road-stop--deferred" id="milestone-1"/);
+});
