@@ -47,3 +47,17 @@ test("Practice media has explicit provenance, no anonymous upload instructions a
  assert.ok(css.includes(".task-demo-figure img"));
  assert.ok(read("invoices.html").includes('href="create-invoice.html#invoice-draft-video"'));
 });
+
+test("all instructional captions have non-overlapping, positive cue timings",()=>{
+ const names=["catalog-options","catalog-practice","customers-tour","dashboard-tour","events-tour","inventory-tour","payment-setup","payments-tour","reports-tour","sales-tour",...tasks.map(([, , stem])=>"task-"+stem)];
+ for(const name of names){
+  const vtt=read("media/"+name+".vtt");
+  const cues=[...vtt.matchAll(/((?:[0-9]{2}:)?[0-9]{2}:[0-9]{2}[.][0-9]{3}) --> ((?:[0-9]{2}:)?[0-9]{2}:[0-9]{2}[.][0-9]{3})/g)];
+  const seconds=time=>time.split(":").reduce((sum,part)=>sum*60+Number(part),0);
+  assert.ok(cues.length,name+" must contain timed cues");
+  for(const [i,cue] of cues.entries()){
+   assert.ok(seconds(cue[1])<seconds(cue[2]),name+" non-positive cue "+i);
+   if(i)assert.ok(seconds(cues[i-1][2])<=seconds(cue[1]),name+" overlapping cues "+(i-1)+"/"+i);
+  }
+ }
+});
