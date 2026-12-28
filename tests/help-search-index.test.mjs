@@ -98,3 +98,14 @@ test("December 28 Help links account recovery and current releases",()=>{
  assert.ok(roadmap.includes('id="milestone-csv-import"'));
  assert.match(roadmap,/road-stop--deferred" id="milestone-1"/);
 });
+
+test("Schedule C and marketplace CSV ideas match specific milestones before broad ones",()=>{
+ const road=read("roadmap/index.html");
+ const source=road.match(/const milestones=(\[[\s\S]*?\]);/)[1];
+ const milestones=JSON.parse(source);
+ const match=title=>milestones.find(([,terms])=>terms.some(term=>title.toLowerCase().includes(term)))?.[0];
+ assert.equal(match("Schedule C Tax Prep Packet"),"milestone-4");
+ assert.equal(match("Better sales-tax exports"),"milestone-3");
+ assert.equal(match("Etsy shop integration"),"milestone-1");
+ assert.equal(match("Etsy marketplace CSV imports"),"milestone-csv-import");
+});
