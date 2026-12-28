@@ -35,7 +35,7 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 <p class="eyebrow roadmap-eyebrow">3D Amazing Sales Manager</p>
 <h1>The Road Ahead</h1>
 <p class="roadmap-lede">See what is available now and what is planned next for makers, crafters and small product sellers.</p>
-<p class="article-meta">Updated December 13, 2026 · Roadmap Version 1.2</p>
+<p class="article-meta">Updated December 28, 2026 · Roadmap Version 1.3</p>
 <p><a href="#community-road-stop">Vote or suggest a feature</a></p>
 <p class="road-disclaimer">Plans show direction, not promised release dates. Priorities may change based on customer feedback and development requirements.</p>
 
@@ -45,17 +45,9 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 
 <div class="road-status road-status--start">current release</div>
 <h3>Available today</h3>
-<p>Product costing, inventory, quotes, invoices, Quick Sales, payments, events, reports and Practice. Plan limits and setup requirements apply.</p>
+<p>Product costing, inventory, quotes, invoices, Quick Sales, payments, craft-show Events, reports, Practice and data exports. Current features include shipping and postage, expired Quote tracking, customizable Event Summary and more precise Global Search. Plan limits and setup requirements apply.</p>
 <button type="button" class="road-start-button" id="open-current" aria-haspopup="dialog" aria-controls="current-features-dialog">Show Current Features <span aria-hidden="true">→</span></button>
-</div></div><p class="article-meta"><a href="../whats-new.html">View recent releases</a> · <a href="https://www.3damazing.com/pricing">Compare plans</a></p></section><section class="road-section"><div class="road-section-heading"><h2>Next</h2><p>Planned priorities — not yet available</p></div><div class="road-grid"><div class="road-stop road-stop--right road-stop--next" id="milestone-1">
-
-<div class="road-card">
-
-<div class="road-status road-status--next">Coming next</div>
-<h3>Etsy shop integration</h3>
-<p>Connect an Etsy shop, match listings to Catalog products, and import marketplace orders, fees, refunds, and tax information with duplicate protection.</p>
-
-</div></div>
+</div></div><p class="article-meta"><a href="../whats-new.html">View recent releases</a> · <a href="https://www.3damazing.com/pricing">Compare plans</a></p></section><section class="road-section"><div class="road-section-heading"><h2>Next</h2><p>Planned priorities — not yet available</p></div><div class="road-grid">
 <div class="road-stop road-stop--left road-stop--next" id="milestone-2">
 
 <div class="road-card">
@@ -88,7 +80,7 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 
 <div class="road-status road-status--future">Further ahead</div>
 <h3>Shopify integration</h3>
-<p>Connect additional online sales channels to the same Catalog and reporting workflow after Etsy.</p>
+<p>Connect additional online sales channels to the same Catalog and reporting workflow after the initial marketplace import workflow is proven.</p>
 
 </div></div>
 <div class="road-stop road-stop--left road-stop--future" id="milestone-6">
@@ -108,7 +100,15 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 <h3>Expanded marketplace reconciliation</h3>
 <p>More detailed settlement, fee, and sales-channel reporting once the initial import workflow is proven.</p>
 
-</div></div></div></section><section class="road-section"><div class="road-section-heading"><h2>Under consideration</h2><p>Ideas being evaluated or deferred</p></div><div class="road-grid"><div class="road-stop road-stop--left road-stop--deferred" id="milestone-8">
+</div></div></div></section><section class="road-section"><div class="road-section-heading"><h2>Under consideration</h2><p>Ideas being evaluated or deferred</p></div><div class="road-grid"><div class="road-stop road-stop--right road-stop--deferred" id="milestone-csv-import"><div class="road-card"><div class="road-status road-status--deferred">Under consideration</div><h3>Marketplace CSV imports</h3><p>Evaluate importing marketplace order exports from Etsy, Shopify and other channels, including product matching, duplicate detection, fees and tax information. This would be a file-based import, not an automatic live connection.</p></div></div><div class="road-stop road-stop--right road-stop--deferred" id="milestone-1">
+
+<div class="road-card">
+
+<div class="road-status road-status--deferred">Under consideration</div>
+<h3>Etsy shop integration</h3>
+<p>Direct Etsy shop connectivity is deferred while we evaluate simpler import options. A future connection would match listings to Catalog items and import sales, fees, refunds and tax details with duplicate protection.</p>
+
+</div></div><div class="road-stop road-stop--left road-stop--deferred" id="milestone-8">
 
 <div class="road-card">
 
@@ -132,7 +132,7 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 
 <div class="road-status road-status--deferred">Under consideration</div>
 <h3>Unified commerce services</h3>
-<p>Third-party services for connecting many marketplaces are being deferred while we focus on direct integrations.</p>
+<p>Third-party services for connecting many marketplaces are being deferred while we evaluate the initial marketplace import options.</p>
 
 </div></div></div></section><div class="road-community-stop" id="community-road-stop"><div class="road-community-heading"><h2>Community ideas &amp; voting</h2><p>Vote on approved ideas or suggest an improvement. Votes for matching roadmap features appear next to those features.</p></div><section class="road-ideas-board" id="ideas" aria-labelledby="ideas-heading">
  <div class="road-ideas-heading"><div><p class="eyebrow">Help shape 3D Amazing</p><h2 id="ideas-heading">Feature ideas &amp; voting</h2>
@@ -169,12 +169,12 @@ body{background:#FAFBFC;color:#2F3640}.topbar{background:#15345B;color:#fff;bord
 <div><p class="eyebrow">The road so far</p><h2 id="current-features-heading">Features available now</h2><p>Core features in the current 3D Amazing release. Availability depends on the subscription plan and supported account setup.</p></div>
 <button type="button" id="current-close" class="current-dialog-close" aria-label="Close current features">×</button>
 </div>
-<div class="current-feature-grid"><div class="current-feature"><h3>Catalog, pricing &amp; inventory</h3><p>Manage products, prices, costing, assemblies, stock levels, and archived items.</p></div>
-<div class="current-feature"><h3>Customers &amp; sales documents</h3><p>Manage customers and create Quick Sales, receipts, invoices, and quotes with discounts and tax calculations.</p></div>
+<div class="current-feature-grid"><div class="current-feature"><h3>Catalog, pricing &amp; inventory</h3><p>Manage products, prices, costing, assemblies, stock levels, archived items, landed purchase cost and estimated outbound postage.</p></div>
+<div class="current-feature"><h3>Customers &amp; sales documents</h3><p>Manage customers and create Quick Sales, receipts, invoices, and quotes with discounts, tax calculations and shipping charges. Track actual postage and expired Quotes.</p></div>
 <div class="current-feature"><h3>Payments &amp; receipts</h3><p>Record payments and send or print documents. Record externally processed card payments manually. In-app card acceptance requires Pro and a supported processor account and setup.</p></div>
-<div class="current-feature"><h3>Events &amp; craft-show workflows</h3><p>Organize sales by event, record event expenses, and use offline Show Mode for supported Quick Sale workflows.</p></div>
+<div class="current-feature"><h3>Events &amp; craft-show workflows</h3><p>Organize sales by event, record event expenses, compare selected Events in the customizable Event Summary, and use offline Show Mode for supported Quick Sale workflows.</p></div>
 <div class="current-feature"><h3>Reports &amp; sales tax</h3><p>Review sales, payments, customers, and events. Export Sales Tax CSVs by finalized invoice/receipt or saved tax component, with date-range and Event filtering. Draft and Void documents are excluded. These exports show tax charged, not necessarily tax collected, refunded, or remitted; they are not a tax filing service.</p></div>
-<div class="current-feature"><h3>Data tools &amp; Practice</h3><p>Import and export supported Catalog/customer data, back up the business, and use a separate Practice area.</p></div></div>
+<div class="current-feature"><h3>Data tools &amp; Practice</h3><p>Import and export supported Catalog/customer data, back up the business, and use a separate Practice area. Global Search offers scope and exact/partial matching options.</p></div></div>
 <div class="current-dialog-footer"><a href="../whats-new.html">See what's new</a><button type="button" id="current-close-footer" class="road-start-button">Back to roadmap</button></div>
 </dialog>
 </article>
